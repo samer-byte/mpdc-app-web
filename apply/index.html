@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://coekikwjxjkgkxecnokg.supabase.co; form-action 'none'; base-uri 'none'">
+<title>Apply desk · More Parties DC</title>
+<style>
+:root{--bg:#0A0A0B;--card:#16161a;--line:#2a2a30;--txt:#eee;--dim:#9a9aa3;--red:#E5243B;--ok:#3fbf6f;--bad:#ff6b6b}
+body{font-family:-apple-system,system-ui,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--txt);max-width:640px;margin:0 auto;padding:28px 16px 60px;line-height:1.5}
+h1{font-size:24px;margin:0 0 6px}h2{font-size:15px;color:var(--dim);font-weight:600;margin:28px 0 10px;text-transform:uppercase;letter-spacing:.04em}
+p{margin:0 0 12px}.dim{color:var(--dim);font-size:14px}[hidden]{display:none!important}
+input{width:100%;box-sizing:border-box;font-size:17px;padding:13px;border-radius:10px;border:1px solid var(--line);background:#111;color:var(--txt);margin:6px 0 12px}
+button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:13px 18px;cursor:pointer}
+.go{background:var(--red);color:#fff;width:100%}.no{background:transparent;color:var(--dim);border:1px solid var(--line)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 12px}
+.card h3{margin:0 0 6px;font-size:17px}.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:#24242a;color:var(--dim);margin-right:6px}
+.pass{color:var(--ok)}.fail{color:var(--bad)}.row{display:flex;gap:10px;margin-top:12px}.row button{flex:1}
+.err{color:var(--bad);font-size:14px}
+</style></head><body>
+<!-- Town hall #38 (12/1). Juice's approvals for database changes and web deploys. backend/101_apply_desk.sql
+     limits every read and tap to his two logins; the Mac mini job ~/CC/agents/apply_desk/desk.py runs what he approves. -->
+<h1>Apply desk</h1>
+<p class="dim">Each change here passed its test on the live data. Approve runs it within about 2 minutes, then a check confirms it. If the check fails, nothing changes.</p>
+
+<div id="signin" hidden>
+  <h2>Sign in</h2>
+  <p class="dim">Use the email on your More Parties app account. We email you a code.</p>
+  <input id="email" type="email" autocomplete="email" placeholder="Email">
+  <button class="go" id="send">Email me a code</button>
+  <div id="codebox" hidden>
+    <input id="code" inputmode="numeric" autocomplete="one-time-code" placeholder="Code from the email">
+    <button class="go" id="verify">Sign in</button>
+  </div>
+  <p class="err" id="serr"></p>
+</div>
+
+<div id="desk" hidden>
+  <h2>Waiting on you</h2><div id="waiting"></div>
+  <h2>Done lately</h2><div id="done"></div>
+  <p class="dim"><a href="#" id="out" style="color:var(--dim)">Sign out</a></p>
+</div>
+<p class="err" id="err"></p>
+<script src="/apply/apply.js"></script>
+</body></html>
