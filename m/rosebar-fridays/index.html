@@ -10,7 +10,7 @@
  .how{margin:14px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;color:var(--mute);font-size:13.5px} .how b{color:var(--ink)}
  .media{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
  .it{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
- .im{position:relative;background:#000;aspect-ratio:9/16;display:flex;align-items:center;justify-content:center} .im img{width:100%;height:100%;object-fit:contain;display:block}
+ .im{position:relative;background:#000;aspect-ratio:9/16;display:flex;align-items:center;justify-content:center} .im img,.im video{width:100%;height:100%;object-fit:contain;display:block}
  .play{position:absolute;left:8px;top:8px;background:#000c;color:#fff;font-size:11px;letter-spacing:.08em;padding:3px 8px;border-radius:999px}
  .tx{padding:10px;display:flex;flex-direction:column;gap:8px;flex:1} .lb{font-size:14px;font-weight:600} .mb{font-size:11.5px;color:var(--mute)}
  .btn{display:block;width:100%;border:1px solid #4a4a52;background:transparent;color:var(--ink);text-decoration:none;border-radius:999px;padding:10px;font:600 14px/1.2 inherit;text-align:center;cursor:pointer}
@@ -24,7 +24,7 @@
 <div class="media"><div class="it"><div class="im"><img src="thumbs/Rosebar-Fridays_flyer.jpg" alt="Rosebar Fridays Flyer"></div>
 <div class="tx"><div class="lb">Flyer</div><div class="mb">JPG · 0.6 MB</div>
 <button class="btn pri save" data-f="files/Rosebar-Fridays_flyer.jpg" data-n="Rosebar-Fridays_flyer.jpg" disabled>Loading…</button>
-<a class="btn" href="files/Rosebar-Fridays_flyer.jpg" download="Rosebar-Fridays_flyer.jpg">Download</a></div></div><div class="it"><div class="im"><img src="thumbs/Rosebar-Fridays_video.jpg" alt="Rosebar Fridays Video"><span class="play">VIDEO</span></div>
+<a class="btn" href="files/Rosebar-Fridays_flyer.jpg" download="Rosebar-Fridays_flyer.jpg">Download</a></div></div><div class="it"><div class="im"><video src="thumbs/Rosebar-Fridays_video_loop.mp4" poster="thumbs/Rosebar-Fridays_video.jpg" autoplay muted loop playsinline preload="auto" aria-label="Rosebar Fridays video preview"></video><span class="play">VIDEO</span></div>
 <div class="tx"><div class="lb">Video</div><div class="mb">MP4 · 22.0 MB</div>
 <button class="btn pri save" data-f="files/Rosebar-Fridays_video.mp4" data-n="Rosebar-Fridays_video.mp4" disabled>Loading…</button>
 <a class="btn" href="files/Rosebar-Fridays_video.mp4" download="Rosebar-Fridays_video.mp4">Download</a></div></div></div></main><footer>More Parties DC</footer><div id="msg"></div>
