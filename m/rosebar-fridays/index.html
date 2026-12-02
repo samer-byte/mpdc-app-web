@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><title>Rosebar Fridays · This week's marketing</title>
+<meta property="og:title" content="Rosebar Fridays · This week's marketing"><meta property="og:description" content="Tap to save the flyer and the video to your Photos.">
+<meta property="og:image" content="https://app.morepartiesdc.com/m/rosebar-fridays/og.jpg"><meta property="og:url" content="https://app.morepartiesdc.com/m/rosebar-fridays/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<style>
+ :root{color-scheme:dark;--bg:#0b0b0c;--card:#151517;--line:#2a2a2e;--ink:#f3f1ec;--mute:#a9a6a0;--acc:#e9e4d8}
+ *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+ main{max-width:720px;margin:0 auto;padding:30px max(16px,env(safe-area-inset-left)) 60px}
+ h1{font-size:26px;margin:0} .sub{color:var(--mute);margin:2px 0 0}
+ .how{margin:14px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;color:var(--mute);font-size:13.5px} .how b{color:var(--ink)}
+ .media{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+ .it{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+ .im{position:relative;background:#000;aspect-ratio:9/16;display:flex;align-items:center;justify-content:center} .im img{width:100%;height:100%;object-fit:contain;display:block}
+ .play{position:absolute;left:8px;top:8px;background:#000c;color:#fff;font-size:11px;letter-spacing:.08em;padding:3px 8px;border-radius:999px}
+ .tx{padding:10px;display:flex;flex-direction:column;gap:8px;flex:1} .lb{font-size:14px;font-weight:600} .mb{font-size:11.5px;color:var(--mute)}
+ .btn{display:block;width:100%;border:1px solid #4a4a52;background:transparent;color:var(--ink);text-decoration:none;border-radius:999px;padding:10px;font:600 14px/1.2 inherit;text-align:center;cursor:pointer}
+ .btn.pri{background:var(--acc);color:#0b0b0c;border-color:var(--acc)} .btn[disabled]{opacity:.6}
+ .noshare .save{display:none}
+ #msg{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--acc);color:#0b0b0c;padding:9px 16px;border-radius:999px;font-size:13px;font-weight:600;display:none;max-width:88vw;text-align:center}
+ footer{text-align:center;color:#77746e;font-size:12px;padding:8px 16px 40px}
+</style></head><body><main>
+<h1>Rosebar Fridays</h1><p class="sub">This week's marketing · Fri 12.4</p>
+<p class="how"><b>Save to Photos</b> opens your share sheet: tap <b>Save Image</b> or <b>Save Video</b>. On a computer, use Download.</p>
+<div class="media"><div class="it"><div class="im"><img src="thumbs/Rosebar-Fridays_flyer.jpg" alt="Rosebar Fridays Flyer"></div>
+<div class="tx"><div class="lb">Flyer</div><div class="mb">JPG · 0.6 MB</div>
+<button class="btn pri save" data-f="files/Rosebar-Fridays_flyer.jpg" data-n="Rosebar-Fridays_flyer.jpg" disabled>Loading…</button>
+<a class="btn" href="files/Rosebar-Fridays_flyer.jpg" download="Rosebar-Fridays_flyer.jpg">Download</a></div></div><div class="it"><div class="im"><img src="thumbs/Rosebar-Fridays_video.jpg" alt="Rosebar Fridays Video"><span class="play">VIDEO</span></div>
+<div class="tx"><div class="lb">Video</div><div class="mb">MP4 · 22.0 MB</div>
+<button class="btn pri save" data-f="files/Rosebar-Fridays_video.mp4" data-n="Rosebar-Fridays_video.mp4" disabled>Loading…</button>
+<a class="btn" href="files/Rosebar-Fridays_video.mp4" download="Rosebar-Fridays_video.mp4">Download</a></div></div></div></main><footer>More Parties DC</footer><div id="msg"></div>
+<script>
+(() => {
+  const msg = document.getElementById('msg'), say = (t, ms = 2600) => { msg.textContent = t; msg.style.display = 'block'; clearTimeout(say.t); say.t = setTimeout(() => msg.style.display = 'none', ms); };
+  const TYPES = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', mp4: 'video/mp4' };
+  const probe = new File([new Uint8Array(1)], 'a.png', { type: 'image/png' });
+  if (!(navigator.canShare && navigator.canShare({ files: [probe] }))) { document.documentElement.classList.add('noshare'); return; }
+  // Fetch each file as soon as the page opens, so one tap opens the share sheet (iOS needs the tap and the share together).
+  document.querySelectorAll('button.save').forEach(async s => {
+    try {
+      const r = await fetch(s.dataset.f); if (!r.ok) throw new Error(r.status);
+      const b = await r.blob(), n = s.dataset.n;
+      s._file = new File([b], n, { type: TYPES[n.split('.').pop().toLowerCase()] || b.type });
+      s.disabled = false; s.textContent = 'Save to Photos';
+    } catch (er) { s.textContent = 'Use Download'; }
+  });
+  document.addEventListener('click', ev => {
+    const s = ev.target.closest('button.save'); if (!s || !s._file) return;
+    navigator.share({ files: [s._file] }).catch(er => { if (er && er.name !== 'AbortError') say('Could not open the share sheet. Use Download.'); });
+  });
+})();
+</script></body></html>
