@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-07",
+ "updated": "2026-12-08",
  "series": {
   "rosebar_fri": [
    {
@@ -36,8 +36,8 @@
   ],
   "mpdc": [
    {
-    "id": "rosebar-tattoo",
-    "video": "https://app.morepartiesdc.com/media/clips/rosebar-tattoo.mp4"
+    "id": "dreamhouse-reel",
+    "video": "https://app.morepartiesdc.com/media/clips/dreamhouse-reel.mp4"
    }
   ]
  }
