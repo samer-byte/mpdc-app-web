@@ -9,7 +9,7 @@ main{max-width:760px;margin:0 auto;padding:0 18px}.hero{display:block;width:100%
 h1{font:700 clamp(30px,8.6vw,46px)/1.1 C,Georgia,serif;margin:26px 0 8px;text-transform:uppercase}h2{font:700 24px/1.2 C,Georgia,serif;margin:56px 0 4px}h3{font:600 18px/1.2 J,sans-serif;margin:26px 0 10px}p{margin:0 0 4px}.sub{color:#c5cfdf}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}figure{margin:0}img{display:block;width:100%;height:auto;border-radius:4px}
 button{width:100%;min-height:46px;margin-top:8px;border:1px solid #56688a;border-radius:4px;background:transparent;color:#f4f1ea;font:600 17px/1 J,sans-serif;padding:4px 0 0;cursor:pointer}button:active{background:#16233c}
-.gal{display:grid;grid-template-columns:1fr 1fr;gap:16px 8px;margin-top:16px}@media(min-width:640px){.gal{grid-template-columns:1fr 1fr 1fr}}
+.all{min-height:58px;margin:22px 0 10px;border:0;background:#f4f1ea;color:#050b16;font-size:20px}.all:active{background:#cfd6e2}.gal{display:grid;grid-template-columns:1fr 1fr;gap:16px 8px;margin-top:16px}@media(min-width:640px){.gal{grid-template-columns:1fr 1fr 1fr}}
 .bar{position:fixed;left:0;right:0;bottom:0;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:rgba(5,11,22,.94);border-top:1px solid #1d2a44}.bar button{display:block;max-width:560px;min-height:54px;margin:0 auto;border:0;background:#b3121d;font:700 20px/1 J,sans-serif}#hold{position:fixed;inset:0;z-index:9;overflow:auto;background:#050b16;padding:24px 18px calc(24px + env(safe-area-inset-bottom));text-align:center}#hold img{max-width:560px;margin:14px auto}[hidden]{display:none!important}a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 </style></head><body>
 <div class="top"><video class="hero" src="img/hero.mp4" poster="img/hero.jpg" autoplay muted loop playsinline aria-label="The Nice List moving flyer"></video></div>
@@ -17,7 +17,9 @@ button{width:100%;min-height:46px;margin-top:8px;border:1px solid #56688a;border
 <h1>The Nice List</h1><p>A Holiday Cocktail Soirée &amp; Toy Drive</p>
 <p>Thursday, December 17. Doors open 8PM.</p><p>ZOOZ, 636 Maine Ave SW, Washington, DC 20024</p>
 <p>Complimentary entry with a new, unwrapped toy. Cocktail attire. Benefiting GOODProjects.</p>
-<h2>Flyers</h2><p class="sub" id="how">Tap Save on anything below.</p>
+<button type="button" class="all" data-f="img/TheNiceList_SnowGlobe_moving.mp4 img/TheNiceList_SnowGlobe_moving.gif img/TheNiceList_SnowGlobe_post.jpg img/TheNiceList_SnowGlobe_story.jpg img/TheNiceList_Toys_post.jpg img/TheNiceList_Toys_story.jpg img/TheNiceList_Ribbon_post.jpg img/TheNiceList_Ribbon_story.jpg img/ball_01.jpg img/ball_02.jpg img/ball_03.jpg img/ball_04.jpg img/ball_05.jpg img/ball_06.jpg img/ball_07.jpg img/ball_08.jpg img/ball_09.jpg img/ball_10.jpg img/ball_11.jpg img/ball_12.jpg">Save everything</button>
+<p class="sub" id="how">Saves all the flyers and photos at once.</p>
+<h2>Flyers</h2>
 <button type="button" data-f="img/TheNiceList_SnowGlobe_moving.mp4">Save moving flyer (video)</button>
 <button type="button" data-f="img/TheNiceList_SnowGlobe_moving.gif">Save moving flyer (GIF)</button>
 <button type="button" data-f="img/TheNiceList_SnowGlobe_post.jpg img/TheNiceList_SnowGlobe_story.jpg img/TheNiceList_Toys_post.jpg img/TheNiceList_Toys_story.jpg img/TheNiceList_Ribbon_post.jpg img/TheNiceList_Ribbon_story.jpg">Save all 6 flyers</button>
@@ -28,7 +30,7 @@ button{width:100%;min-height:46px;margin-top:8px;border:1px solid #56688a;border
 <div id="hold" hidden><p>Press and hold, then tap Save to Photos.</p><div></div><button type="button">Close</button></div>
 <script>
 var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),got={};
-if(ios)document.getElementById('how').textContent='Tap Save, then Save Image or Save Video. It goes to your Photos.';
+if(ios)document.getElementById('how').textContent='Tap Save, then tap the Save option on the menu that opens. It goes to your Photos.';
 function load(u){return got[u]||(got[u]=fetch(u).then(function(r){if(!r.ok)throw Error(r.status);return r.blob()}).then(function(b){return new File([b],u.split('/').pop(),{type:b.type})}).catch(function(e){delete got[u];throw e}))}
 function hold(us){var h=document.getElementById('hold'),d=h.querySelector('div');d.innerHTML='';us.forEach(function(u){var m=document.createElement('img');m.src=u.replace(/mp4$/,'gif');m.alt='';d.appendChild(m)});h.hidden=false;h.scrollTop=0}
 document.querySelector('#hold button').onclick=function(){this.parentNode.hidden=true};
