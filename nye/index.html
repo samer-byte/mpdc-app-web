@@ -26,7 +26,11 @@ main{padding:16px;max-width:640px}
 </style>
 <script>
 (function(){
-  var dest = "https://posh.vip/e/nye-at-sax" + location.search;
+  // A visit from a paid Meta ad (utm_source=meta, or Meta's fbclid) is credited on Posh to the ads' label, meta-nye (ads 12/18/2026).
+  var q = new URLSearchParams(location.search);
+  if (!q.has("t") && (/^(meta|facebook|instagram|fb|ig)$/i.test(q.get("utm_source") || "") || q.has("fbclid"))) q.set("t", "meta-nye");
+  var qs = q.toString();
+  var dest = "https://posh.vip/e/nye-at-sax" + (qs ? "?" + qs : "");
   var ua = navigator.userAgent || "";
   // Link-preview fetchers (iMessage sends facebookexternalhit/Twitterbot) stay on this page so they read its wide image.
   if (/facebookexternalhit|Facebot|Twitterbot|bot|crawler|spider|preview|WhatsApp|Slack|Discord|TelegramBot/i.test(ua)) return;
