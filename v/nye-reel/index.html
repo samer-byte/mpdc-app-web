@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>NYE at SAX: Black and white reel</title>
+<meta property="og:title" content="NYE at SAX: Black and white reel"><meta property="og:description" content="16.5 seconds, with sound. Play it or save it."><meta property="og:image" content="https://app.morepartiesdc.com/v/nye-reel/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://app.morepartiesdc.com/v/nye-reel/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<style>
+ :root{color-scheme:dark} body{margin:0;background:#0a0908;color:#f0e6cf;font:15px/1.5 -apple-system,Helvetica,Arial,sans-serif}
+ header{padding:34px 20px 8px;text-align:center} h1{font:400 30px/1.2 Georgia,serif;letter-spacing:.06em;margin:0 0 6px;color:#e7cb8e}
+ header p{margin:2px 0;color:#cdbf9f} .how{font-size:12.5px;color:#a8997a;margin-top:6px}
+ nav{position:sticky;top:0;z-index:5;background:#0a0908ee;backdrop-filter:blur(6px);display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:10px 12px;border-bottom:1px solid #3a3223}
+ nav a{color:#f0e6cf;text-decoration:none;border:1px solid #6b5a36;border-radius:999px;padding:6px 13px;font-size:13px;letter-spacing:.06em}
+ main{max-width:1100px;margin:0 auto;padding:0 14px 60px}
+ section{margin-top:44px;border-top:3px solid #c9a96a;padding-top:16px;scroll-margin-top:60px}
+ .sh{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+ h2{font:400 26px/1.2 Georgia,serif;letter-spacing:.05em;margin:0;color:#e7cb8e} .cnt{font-size:12.5px;color:#a8997a;margin:0 0 6px}
+ .row{border-top:1px solid #2f281b;padding:16px 0 18px} .row:first-of-type{border-top:0}
+ h3{font:600 14px/1.3 -apple-system,Helvetica,Arial;letter-spacing:.12em;text-transform:uppercase;margin:0 0 10px;color:#f0e6cf}
+ .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:560px} .pair.one{grid-template-columns:minmax(0,1fr);max-width:274px} .pair.wide{grid-template-columns:minmax(0,1fr);max-width:560px}
+ .it{background:#12100d;border:1px solid #2a2419;border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+ .it .im{background:#000;height:230px;display:flex;align-items:center;justify-content:center} .it img{max-width:100%;max-height:230px;display:block}
+ .it .tx{padding:9px 10px 11px;display:flex;flex-direction:column;gap:6px;flex:1} .vr{font-size:13px;color:#e7cb8e;font-weight:600;letter-spacing:.06em} .mt{font-size:11.5px;color:#a8997a}
+ .bt{display:flex;gap:8px;flex-wrap:wrap} .it .bt{margin-top:auto;flex-direction:column;gap:6px}
+ a.btn,button.btn{display:inline-block;border:1px solid #c9a96a;color:#f0e6cf;text-decoration:none;border-radius:999px;padding:7px 13px;font-size:13px;letter-spacing:.04em;text-align:center}
+ button.btn{background:#c9a96a;color:#0a0908;font:inherit;font-size:13px;letter-spacing:.04em;cursor:pointer;font-weight:600} button.btn[disabled]{opacity:.6}
+ .noshare button.save,.noshare button.saveall{display:none}
+ #msg{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#e7cb8e;color:#0a0908;padding:9px 16px;border-radius:999px;font-size:13px;display:none;max-width:86vw;text-align:center;z-index:9}
+ footer{text-align:center;color:#8a7c60;font-size:12px;padding:10px 16px 40px}
+ .it video{width:100%;height:auto;aspect-ratio:16/9;display:block;background:#000} .pair.wide .im{height:auto}
+</style><style>main{padding-top:22px}main video{width:auto;max-width:100%;height:min(72vh,900px);aspect-ratio:9/16;display:block;margin:0 auto;border-radius:10px;background:#000}h1{font-size:24px}.bt{margin-top:14px;justify-content:center}</style></head><body><header><h1>NYE at SAX: Black and white reel</h1></header>
+<main><section style="border:0;margin:0;padding:0"><video controls playsinline preload="metadata" poster="poster.jpg" src="NYE_SAX_Reel_Black-White_Stacked_1080x1920.mp4"></video><div class="bt"><button class="btn save" data-f="NYE_SAX_Reel_Black-White_Stacked_1080x1920.mp4" data-n="NYE_SAX_Reel_Black-White_Stacked_1080x1920.mp4">Save to Photos</button><a class="btn dl" href="NYE_SAX_Reel_Black-White_Stacked_1080x1920.mp4" download>Download</a></div><p class="cnt" style="text-align:center;margin-top:12px">1080x1920 · 16.5 seconds · 40 MB · with sound</p></section></main><footer>More Parties DC</footer><div id="msg"></div><script>
+// Save to Photos: a web page cannot write to the photo library itself, so it hands the original file to the phone's
+// share sheet, where Save Image / Save Video puts it in Photos. Browsers without file sharing keep the Download button.
+(() => {
+  const msg = document.getElementById('msg'), say = (t, ms = 2600) => { msg.textContent = t; msg.style.display = 'block'; clearTimeout(say.t); say.t = setTimeout(() => msg.style.display = 'none', ms); };
+  const TYPES = { png: 'image/png', jpg: 'image/jpeg', gif: 'image/gif', mp4: 'video/mp4' };
+  const probe = new File([new Uint8Array(1)], 'a.png', { type: 'image/png' });
+  if (!(navigator.canShare && navigator.canShare({ files: [probe] }))) { document.documentElement.classList.add('noshare'); return; }
+  const get = async (href, name) => { const r = await fetch(href); if (!r.ok) throw new Error('fetch ' + r.status); const b = await r.blob(); return new File([b], name, { type: TYPES[name.split('.').pop().toLowerCase()] || b.type }); };
+  async function share(files, btn, label) { try { await navigator.share({ files }); } catch (e) { if (e && e.name !== 'AbortError') say('Could not open the share sheet. Use Download instead.'); } finally { btn.disabled = false; btn.textContent = label; } }
+  document.addEventListener('click', async ev => {
+    const one = ev.target.closest('button.save'), all = ev.target.closest('button.saveall');
+    if (one) { const label = one.textContent; one.disabled = true; one.textContent = 'Getting file…';
+      try { const f = await get(one.dataset.f, one.dataset.n); one.textContent = 'Tap to save'; one.disabled = false;
+        one.addEventListener('click', e2 => { e2.stopImmediatePropagation(); one.disabled = true; share([f], one, label); }, { once: true, capture: true });
+        say('Ready. Tap again, then Save Image or Save Video.'); } catch (e) { one.disabled = false; one.textContent = label; say('Could not get the file. Use Download instead.'); } }
+    if (all) { const label = all.textContent, btns = [...all.closest('section').querySelectorAll('button.save')]; all.disabled = true;
+      try { const files = []; for (let i = 0; i < btns.length; i++) { all.textContent = `Getting ${i + 1} of ${btns.length}…`; files.push(await get(btns[i].dataset.f, btns[i].dataset.n)); }
+        all.textContent = 'Tap to save all'; all.disabled = false;
+        all.addEventListener('click', e2 => { e2.stopImmediatePropagation(); all.disabled = true; share(files, all, label); }, { once: true, capture: true });
+        say('Ready. Tap again, then Save ' + files.length + ' Items.'); } catch (e) { all.disabled = false; all.textContent = label; say('Could not get the files. Use the zip instead.'); } }
+  });
+})();
+</script></body></html>
